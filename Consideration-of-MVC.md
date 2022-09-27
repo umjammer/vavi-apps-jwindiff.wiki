@@ -1,21 +1,20 @@
-# MVC 考察
+# MVC Consideration
 
 ## Controller
 
- * C は M を弄るものだから M とは密接な関係を持つ ... `Controller#setModelProperty()`
- * V を持ってもいけない
- * `FooController`
+  * Since **_C_** manipulates **_M_**, it is closely related to **_M_** ... `Controller#setModelProperty()`
+  * Don't have a **_V_**
+  * `FooController`
 
- たいていのプラットフォームの場合 View と Controller は同じコンポーネントで
- 構成されているためその部分を抜き出したもの。i.e. `SwingController`
+  For most platforms View and Controller consist of the same component, so this is an extraction of those. e.g. `SwingController`
 
 ## Model
 
- * M は POJO でありたい
- * `ViewListener` を持ちたくない → AOP ？
- * 画面遷移、画面の見栄えのみのモデルもある(通常のモデルはセーブされるデータ)
+  * **_M_** wants to be a POJO
+  * Don't want to have `ViewListener` → AOP?
+  * There are also models for screen transitions and screen appearance only (normal models are supposed to be saved data)
 
 ## View
 
- * `ViewListener` は V に属するべき
- * C はもってたらあかんやろ
+  * `ViewListener` should belong to **_V_**
+  * Don't take **_C_**
